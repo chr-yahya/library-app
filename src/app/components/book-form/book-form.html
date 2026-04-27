@@ -1,0 +1,48 @@
+<form (ngSubmit)="submitForm()" #f="ngForm" class="form-container">
+  <h2 mat-dialog-title>Ajouter un livre</h2>
+<mat-dialog-content>
+  <mat-form-field appearance="outline">
+    <mat-label>Titre du livre</mat-label>
+    <input matInput name="title" [(ngModel)]="newBook.title" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Auteur</mat-label>
+    <input matInput name="author" [(ngModel)]="newBook.author" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+  <mat-label>Catégorie</mat-label>
+  <mat-select [(ngModel)]="newBook.category" name="category" required>
+    <mat-option value="Roman">Roman</mat-option>
+    <mat-option value="Informatique">Informatique</mat-option>
+    <mat-option value="Science">Science</mat-option>
+    <mat-option value="BD">BD</mat-option>
+  </mat-select>
+</mat-form-field>
+
+  <div class="row">
+    <mat-form-field appearance="outline">
+      <mat-label>Année</mat-label>
+      <input matInput type="number" name="year" [(ngModel)]="newBook.year">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+  <mat-label>URL de l'image de couverture</mat-label>
+  <input matInput [(ngModel)]="newBook.cover" name="cover" placeholder="https://exemple.com/image.jpg">
+  <mat-icon matSuffix>image</mat-icon>
+</mat-form-field>
+
+    <mat-checkbox name="available" [(ngModel)]="newBook.available" color="primary">
+      Disponible immédiatement
+    </mat-checkbox>
+  </div>
+
+  </mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Annuler</button>
+  <button mat-raised-button color="primary" type="submit" [disabled]="!f.valid">
+    Enregistrer le livre
+  </button>
+  </mat-dialog-actions>
+</form>

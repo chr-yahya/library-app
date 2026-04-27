@@ -1,0 +1,61 @@
+<nav class="breadcrumb">
+
+  <a routerLink="/books">Livres</a>
+
+  <mat-icon>chevron_right</mat-icon>
+
+  <span>Détail du livre n°{{ book?.id }}</span>
+
+</nav>
+
+<div class="container" style="padding: 20px;">
+
+  @if (book) {
+
+    <mat-card style="max-width: 500px; margin: auto;">
+
+      <mat-card-header>
+
+        <mat-card-title>{{ book.title }}</mat-card-title>
+
+        <mat-card-subtitle>{{ book.author }}</mat-card-subtitle>
+
+      </mat-card-header>
+
+      <mat-card-content>
+
+        <p><strong>ID :</strong> {{ book.id }}</p>
+
+        <p><strong>Catégorie :</strong> {{ book.category }}</p>
+
+        <p><strong>Année :</strong> {{ book.year }}</p>
+        @if (book?.cover) {
+  <img mat-card-image [src]="book?.cover" style="max-height: 300px; object-fit: contain; margin-top: 10px;"> 
+
+}
+  <div class="rating-box">
+  <span>Notez ce livre :</span>
+  <app-star-rating 
+    [rating]="book?.rating || 0" 
+    (ratingChange)="updateRating($event)">
+  </app-star-rating>
+</div>
+      </mat-card-content>
+
+      <mat-card-actions>
+
+        <button mat-stroked-button routerLink="/books">Retour à la liste</button>
+
+      </mat-card-actions>
+
+    </mat-card>
+
+  } @else {
+
+    <p>Livre introuvable...</p>
+
+    <button mat-button routerLink="/books">Retour</button>
+
+  }
+
+</div>

@@ -1,0 +1,181 @@
+<!--<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> No. </th>
+    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="title">
+    <th mat-header-cell *matHeaderCellDef> Titre </th>
+    <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="author">
+    <th mat-header-cell *matHeaderCellDef> Auteur </th>
+    <td mat-cell *matCellDef="let element"> {{element.author}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="category">
+    <th mat-header-cell *matHeaderCellDef> Catégorie </th>
+    <td mat-cell *matCellDef="let element"> {{element.category}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="year">
+    <th mat-header-cell *matHeaderCellDef> Année </th>
+    <td mat-cell *matCellDef="let element"> {{element.year}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="available">
+    <th mat-header-cell *matHeaderCellDef> Dispo </th>
+    <td mat-cell *matCellDef="let element"> {{element.available ? 'Oui' : 'Non'}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let element"> 
+       </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+</table> -->
+<!--<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> No. </th>
+    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="title">
+    <th mat-header-cell *matHeaderCellDef> Titre </th>
+    <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="author">
+    <th mat-header-cell *matHeaderCellDef> Auteur </th>
+    <td mat-cell *matCellDef="let element"> {{element.author}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="category">
+    <th mat-header-cell *matHeaderCellDef> Catégorie </th>
+    <td mat-cell *matCellDef="let element"> {{element.category}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="year">
+    <th mat-header-cell *matHeaderCellDef> Année </th>
+    <td mat-cell *matCellDef="let element"> {{element.year}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="available">
+    <th mat-header-cell *matHeaderCellDef> Dispo </th>
+    <td mat-cell *matCellDef="let element"> {{element.available ? 'Oui' : 'Non'}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let element"> 
+       </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+</table> -->
+<!--<mat-checkbox [(ngModel)]="onlyAvailable" color="primary">
+  Afficher uniquement les livres disponibles
+</mat-checkbox>
+
+<div class="book-list-container">
+  <h2>Liste des livres</h2>
+  
+  <div class="book-cards">
+    @for (book of (filteredBooks$ | async); track book.id) {
+      
+      @if (!onlyAvailable || book.available) {
+        <mat-card class="book-card">
+          <mat-card-header>
+            <mat-card-title>{{ book.title }}</mat-card-title>
+            <mat-card-subtitle>{{ book.author }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p><strong>Catégorie :</strong> {{ book.category }} [cite: 152]</p>
+            <p><strong>Année :</strong> {{ book.year }} [cite: 152]</p>
+            <p>
+              <strong>Statut :</strong> 
+              <span [style.color]="book.available ? 'green' : 'red'">
+                {{ book.available ? 'Disponible' : 'Indisponible' }} [cite: 152]
+              </span>
+            </p>
+          </mat-card-content>
+
+<mat-card-actions align="end">
+  <button mat-button color="primary" (click)="onEdit(book)">
+    <mat-icon>edit</mat-icon>
+    modifier
+  </button>
+
+  <button mat-button color="warn" (click)="ondelete(book.id)">
+    <mat-icon>delete</mat-icon>
+    supprimer
+  </button>
+ <button mat-button color="accent" [routerLink]="['/books', book.id]">
+    <mat-icon>visibility</mat-icon>
+    Voir le détail
+  </button>
+</mat-card-actions>
+        </mat-card>
+      }
+
+    } @empty {
+      <p>Aucun livre ne correspond à votre recherche.</p>
+    }
+  </div>
+</div>-->
+<div class="shelves-container" cdkDropListGroup>
+  @for (cat of categories; track cat) {
+    <div class="shelf">
+      <h3>{{ cat }}</h3>
+      
+      <div 
+        [id]="cat"
+        cdkDropList 
+        [cdkDropListData]="cat"
+        (cdkDropListDropped)="drop($event)"
+        [cite_start]class="shelf-list">
+        
+        @for (book of getBooksByCategory(cat, (filteredBooks$ | async)); track book.id) {
+          
+          <mat-card cdkDrag [cdkDragData]="book" class="book-item"> 
+            
+            @if (book.cover) {
+              <img [src]="book.cover" alt="couverture" style="height: 120px; object-fit: cover; width: 100%;"> 
+            } @else {
+              <mat-card-title>{{ book.title }}</mat-card-title>
+            }
+
+            <mat-card-content>
+              <p>Auteur: {{ book.author }}</p>
+              @if (book.rating) {
+                <p>Note: {{ book.rating }}/5 ⭐</p>
+              }
+            </mat-card-content>
+
+            <mat-card-actions align="end">
+              <button mat-button color="primary" [routerLink]="['/books', book.id]">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="ondelete(book.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </mat-card-actions>
+
+          </mat-card>
+        } @empty {
+          <p class="empty-msg">Étagère vide</p>
+        }
+      </div>
+    </div>
+  }
+</div>
