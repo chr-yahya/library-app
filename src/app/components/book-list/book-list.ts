@@ -1,41 +1,58 @@
-import { Component } from '@angular/core';
-import {Book} from '../../book';
+
+import { Component, OnInit, inject } from '@angular/core';
+import { Book } from '../../book';
 import { MatTableModule } from '@angular/material/table';
-import {MatButtonModule} from '@angular/material/button';
-import {MatCardModule} from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { MatIcon } from "@angular/material/icon";
 import { MatCheckbox } from "@angular/material/checkbox";
 import { FormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import {MatSnackBarModule} from '@angular/material/snack-bar';
-import {OnInit, inject} from '@angular/core';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { Book_service } from '../../sevices/book_service';
-import {AsyncPipe} from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Observable } from 'rxjs';
 import { BookForm } from '../book-form/book-form';
 import { MatDialog } from '@angular/material/dialog';
 import { RouterLink } from '@angular/router';
-import { CdkDragDrop, moveItemInArray,transferArrayItem, DragDropModule} from '@angular/cdk/drag-drop';
-
+import { CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
   selector: 'app-book-list',
-  imports: [MatTableModule, MatButtonModule, MatCardModule, MatIcon,FormsModule, MatSnackBarModule,AsyncPipe, RouterLink, DragDropModule,MatCheckbox],
+  imports: [
+    MatTableModule, MatButtonModule, MatCardModule, MatIcon,
+    FormsModule, MatSnackBarModule, AsyncPipe, RouterLink,
+    DragDropModule, MatCheckbox, MatFormFieldModule, MatInputModule,
+    MatSelectModule, MatSlideToggleModule
+  ],
   templateUrl: './book-list.html',
   styleUrl: './book-list.css',
 })
 export class BookList implements OnInit {
   books$: Observable<Book[]>;
+  filteredBooks$: Observable<Book[]>;
+  currentSearch='';
+  currentSort ='';
+  currentOnlyAvailable=false;
   //private bookService = inject(Book_service);
   constructor(private bookService: Book_service, private dialog: MatDialog) {
     this.books$ = this.bookService.books$;
+    this.filteredBooks$ = this.bookService.filteredBooks$;
 
   }
   private _snackBar = inject(MatSnackBar);
-  onlyAvailable: boolean = false;
  // books: Book[] = [];
   ngOnInit(): void {
     //this.books = this.bookService.getBooks();
+  }
+  onSearch(event : Event){
+    const value = (event.target as HTMLInputElement).value;
+    this.currentSearch=value;
+    this.bookService.setSearch(value);
   }
   ondelete(id : number){
     this.bookService.deleteBook(id);
@@ -49,8 +66,20 @@ export class BookList implements OnInit {
     }
   });
   }
-  get filteredBooks$(){
-    return this.onlyAvailable ? this.bookService.getAvailableBooks() : this.books$;
+  onReset() {
+    this.currentSearch = '';
+    this.currentSort = '';
+    this.currentOnlyAvailable = false;
+    this.bookService.resetFilters();
+  }
+onSort(field: string) {
+    this.currentSort = field;
+    this.bookService.setSort(field);
+  }
+
+  onToggleAvailable(checked: boolean) {
+    this.currentOnlyAvailable = checked;
+    this.bookService.setOnlyAvailable(checked);
   }
   categories = ['Roman', 'Informatique', 'Science', 'BD'];
   getBooksByCategory(category: string, allBooks: Book[] | null){
@@ -62,15 +91,6 @@ export class BookList implements OnInit {
       this.bookService.updateBook({...book,category:event.container.id});
     }
   }
-
-  openAddDialog(): void {
-  const dialogRef = this.dialog.open(BookForm);
-  dialogRef.afterClosed().subscribe(result => {
-    if (result) {
-      this.bookService.addBook(result);
-    }
-  });
-}
   //books: Book[] = [
   //  { id: 1, title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', category: 'Fiction', year: 1925, available: true },
   //  { id: 2, title: 'To Kill a Mockingbird', author: 'Harper Lee', category: 'Fiction', year: 1960, available: false },

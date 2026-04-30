@@ -133,6 +133,44 @@
     }
   </div>
 </div>-->
+
+<div class="search-bar" style="padding: 16px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+
+  <!-- Recherche -->
+  <mat-form-field appearance="outline">
+    <mat-label>Rechercher un livre</mat-label>
+    <input matInput (keyup)="onSearch($event)" [value]="currentSearch">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <!-- Tri -->
+  <mat-form-field appearance="outline" style="min-width: 160px;">
+    <mat-label>Trier par</mat-label>
+    <mat-select (selectionChange)="onSort($event.value)" [value]="currentSort">
+      <mat-option value="">— Aucun —</mat-option>
+      <mat-option value="title">Titre</mat-option>
+      <mat-option value="author">Auteur</mat-option>
+      <mat-option value="year">Année</mat-option>
+      <mat-option value="rating">Note</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Défi 1 : Toggle disponibilité -->
+  <mat-slide-toggle (change)="onToggleAvailable($event.checked)" [checked]="currentOnlyAvailable">
+    Disponibles uniquement
+  </mat-slide-toggle>
+
+  <!-- Défi 3 : Reset -->
+  <button mat-stroked-button (click)="onReset()">
+    <mat-icon>refresh</mat-icon> Réinitialiser
+  </button>
+
+  <!-- Défi 2 : Compteur -->
+  <span style="margin-left: auto; font-size: 0.9em; color: #666;">
+    {{ (filteredBooks$ | async)?.length }} / {{ (books$ | async)?.length }} livres
+  </span>
+
+</div>
 <div class="shelves-container" cdkDropListGroup>
   @for (cat of categories; track cat) {
     <div class="shelf">
